@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>CasaClue · Property price workbench</title>
+<meta name="description" content="Compare asking prices and closed sales, then model a property offer with visible assumptions.">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap mast"><a class="brand" href="./" aria-label="CasaClue home"><span aria-hidden="true">CC</span>CasaClue</a><p>Property price workbench</p></div></header>
+<main class="wrap">
+<section class="hero"><div><p class="eyebrow">BUYER WORKBENCH · EUR</p><h1>Love the place.<br><em>Know the price.</em></h1><p>Separate asking prices from closed sales. See how each comparable and assumption changes the opening offer you model.</p></div><div class="actions"><button type="button" id="sample">Load fictional example</button><button type="button" id="clear" class="plain">Clear inputs</button></div></section>
+<p id="sample-note" class="flag" hidden role="status">Fictional example loaded. All properties, prices, and source links are synthetic. Do not use them to make a real offer.</p>
+<form id="workbench" novalidate>
+<div class="layout">
+<div class="inputs">
+<section class="card"><p class="eyebrow">01 · SUBJECT</p><h2>The property</h2><p>Use comparable units in the same market and the same usable-area convention. Gross, built and usable area are not interchangeable.</p>
+<div class="grid"><label>Asking price (€)<input id="ask" type="number" min="1" step="0.01"></label><label>Usable area (m²)<input id="area" type="number" min="1" step="0.01"></label><label>Property / unit ID<input id="propertyId" type="text" maxlength="160" placeholder="e.g. building A · unit 4B"></label><label>Subject evidence URL<input id="source" type="url" maxlength="800" placeholder="https://…"></label></div>
+</section>
+<section class="card"><p class="eyebrow">02 · EVIDENCE</p><h2>Comparable properties</h2><p>Enter one distinct unit per comparable. Reuse its ID across sources; a duplicate ID or source counts only once. Choose closed sale only for user-supplied evidence of a completed transaction. Dates older than one year cannot count.</p>
+<div id="comparables"></div><button type="button" class="plain" id="add">+ Add comparable</button>
+</section>
+<section class="card"><p class="eyebrow">03 · ASSUMPTIONS</p><h2>Model the offer</h2><p>Use renovation only for work needed to bring the subject to comparable condition. A purchase cap here excludes renovation and closing costs.</p>
+<div class="grid three"><label>Renovation adjustment (€)<input id="renovation" type="number" min="0" step="0.01" value="0"></label><label>Opening discount (%)<input id="discount" type="number" min="0" max="50" step="0.1" value="8"></label><label>Purchase cap (€), optional<input id="cap" type="number" min="1" step="0.01"></label></div>
+</section>
+</div>
+<aside class="result-column" aria-labelledby="result-title">
+<section class="card result"><p class="eyebrow">YOUR SCENARIO</p><h2 id="result-title">Compare the signals</h2><p id="ask-result">Subject asking price: — / m²</p><div class="signals"><div><p>Closed sales</p><strong id="closed-result">—</strong><small id="closed-detail">No eligible sales yet</small></div><div><p>Asking prices</p><strong id="asking-result">—</strong><small id="asking-detail">No eligible listings yet</small></div></div><div class="offer"><p>MODELED OPENING OFFER</p><strong id="offer-result">—</strong><small id="offer-note" role="status"></small></div><details><summary>How the estimate works</summary><p>Comparable median €/m² × subject usable area, less the renovation adjustment. The lower of that, the asking price and your optional purchase cap sets the scenario ceiling. The opening discount is applied to that ceiling, then the result is rounded down to €100.</p><p>Source URLs and dates are required, but this app does not fetch or verify evidence. This is a scenario, not an appraisal. Taxes, fees, financing and timing are not included.</p></details></section>
+</aside>
+</div>
+</form>
+<footer>CasaClue MVP · Manual evidence · No accounts, scraping, automated offers or saved personal data.</footer>
+</main>
+<template id="comp-template"><fieldset class="comp"><legend></legend><div class="grid"><label>Property / unit ID<input name="propertyId" maxlength="160" placeholder="Same ID for the same unit"></label><label>Evidence type<select name="kind"><option value="asking">Asking price</option><option value="closed">Closed sale</option></select></label><label>Price (€)<input type="number" name="price" min="1" step="0.01"></label><label>Usable area (m²)<input type="number" name="area" min="1" step="0.01"></label><label>Source (HTTPS URL)<input type="url" name="source" maxlength="800" placeholder="https://…"></label><label>Listing or sale date<input type="date" name="date"></label></div><div class="comp-controls"><small class="evidence"></small><button type="button" class="plain remove">Remove</button></div></fieldset></template>
+</body>
+</html>
