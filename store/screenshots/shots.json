@@ -1,0 +1,70 @@
+[
+ {
+  "name": "01-question",
+  "actions": []
+ },
+ {
+  "name": "02-your-flat",
+  "actions": [
+   {
+    "click": "#exG"
+   },
+   {
+    "scroll": "#t-flat"
+   }
+  ]
+ },
+ {
+  "name": "03-similar-flats",
+  "actions": [
+   {
+    "click": "#exG"
+   },
+   {
+    "scroll": "#t-comps"
+   },
+   {
+    "scrollBy": 420
+   }
+  ]
+ },
+ {
+  "name": "04-your-read",
+  "actions": [
+   {
+    "click": "#exG"
+   },
+   {
+    "scroll": "#result"
+   }
+  ]
+ },
+ {
+  "name": "05-en-espanol",
+  "actions": [
+   {
+    "click": "[data-lang=es]"
+   },
+   {
+    "click": "#exG"
+   },
+   {
+    "scroll": "#result"
+   }
+  ]
+ },
+ {
+  "name": "06-how-it-works",
+  "actions": [
+   {
+    "click": "#exG"
+   },
+   {
+    "open": "section.how details"
+   },
+   {
+    "scroll": "#t-how"
+   }
+  ]
+ }
+]

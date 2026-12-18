@@ -1,0 +1,1 @@
+Madrid Price Check needs no account and no network connection. To try it, open the app and tap "Try an example": it fills a sample flat and three comparable flats, and the read, offer band and all-in cost appear below. Tap ES at the top to switch to Spanish. Everything is stored only on the device.

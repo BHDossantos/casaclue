@@ -1,0 +1,8 @@
+{
+  "appId": "net.bnbglobal.pricecheck",
+  "appName": "Madrid Price Check",
+  "webDir": "www",
+  "backgroundColor": "#0f2a4f",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "always" }
+}

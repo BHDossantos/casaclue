@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Madrid Price Check · Is the asking price fair?</title>
+<meta name="description" content="Check a Madrid flat's asking price against comparable flats you choose, with an offer band and the full cost including 6% ITP.">
+<meta name="theme-color" content="#0f2a4f">
+<meta property="og:title" content="Madrid Price Check">
+<meta property="og:description" content="Is the asking price fair? Compare against flats you pick, get an offer band and the all-in cost.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2a4f'/%3E%3Cpath d='M14 46V28l18-12 18 12v18' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='38' r='6' fill='%23ff6b55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Skip to the check</a>
+<header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="/" aria-label="Madrid Price Check">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="currentColor"/><path d="M14 46V28l18-12 18 12v18" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><circle cx="32" cy="38" r="6" fill="#ff6b55"/></svg>
+    <span>Madrid Price Check</span>
+  </a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="es" aria-pressed="false">ES</button>
+  </div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <p class="eyebrow" data-i="eyebrow">For buyers in Madrid</p>
+  <h1 data-i="h1">Is the asking price fair?</h1>
+  <p class="sub" data-i="sub">Spanish portals don't tell you. Enter the flat and a few truly similar ones, and get a clear read, an offer band and what you'd really pay, tax included.</p>
+  <ol class="steps">
+    <li><b>1</b><span data-i="s1">The flat you like</span></li>
+    <li><b>2</b><span data-i="s2">Two or more similar flats</span></li>
+    <li><b>3</b><span data-i="s3">Your read, offer band and all-in cost</span></li>
+  </ol>
+</div></section>
+
+<main id="main" class="wrap layout">
+  <div class="col-in">
+    <section class="card" aria-labelledby="t-flat">
+      <div class="card-h"><span class="num">1</span><h2 id="t-flat" data-i="flatH">The flat you like</h2></div>
+      <div class="fields">
+        <label><span data-i="ask">Asking price (€)</span><input id="ask" type="number" inputmode="numeric" min="0" step="1000" placeholder="695000"></label>
+        <label><span data-i="m2">Built m²</span><input id="m2" type="number" inputmode="decimal" min="0" step="1" placeholder="115"></label>
+        <label class="full"><span data-i="barrio">Barrio <em>(optional, for context)</em></span><select id="barrio"></select></label>
+      </div>
+      <details class="more">
+        <summary data-i="costsH">Costs and taxes</summary>
+        <div class="fields">
+          <label><span data-i="ref">Catastro reference value (€)</span><input id="ref" type="number" inputmode="numeric" min="0" step="1000" placeholder="—"></label>
+          <label><span data-i="fee">Buyer agency fee (% incl. VAT)</span><input id="fee" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="0"></label>
+          <label><span data-i="renov">Renovation budget (€)</span><input id="renov" type="number" inputmode="numeric" min="0" step="1000" value="0"></label>
+          <label><span data-i="feesL">Notary, registry, gestoría (€)</span><input id="fees" type="number" inputmode="numeric" min="0" step="100" value="1800"></label>
+        </div>
+        <p class="hint" data-i="itpHint">ITP is 6% in the Community of Madrid, charged on the higher of the price and the Catastro reference value.</p>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="t-comps">
+      <div class="card-h"><span class="num">2</span><h2 id="t-comps" data-i="compsH">Similar flats</h2></div>
+      <p class="lead" data-i="compsLead">Pick flats that are really alike: same barrio, similar floor, lift and condition, built m² measured the same way. Weight the closest matches higher.</p>
+      <label class="kind"><span data-i="kind">These prices are</span>
+        <select id="kind"><option value="ask" data-i="kindAsk">Asking prices (listings)</option><option value="sold" data-i="kindSold">Sale prices (deeds, your own deals)</option></select>
+      </label>
+      <div id="comps" class="comps"></div>
+      <div class="row-btns">
+        <button type="button" class="btn primary" id="addc"><span aria-hidden="true">＋</span> <span data-i="add">Add a similar flat</span></button>
+        <button type="button" class="btn ghost" id="exG" data-i="exG">Try an example</button>
+        <button type="button" class="btn ghost" id="clear" data-i="clear">Start over</button>
+      </div>
+    </section>
+  </div>
+
+  <aside class="col-out" aria-labelledby="t-read">
+    <section class="result" id="result" aria-live="polite">
+      <div class="card-h"><span class="num">3</span><h2 id="t-read" data-i="readH">Your read</h2></div>
+      <div id="read"></div>
+    </section>
+  </aside>
+
+  <section class="card saved" aria-labelledby="t-saved">
+    <div class="card-h"><h2 id="t-saved" data-i="savedH">Your saved flats</h2><button type="button" class="btn small" id="save" data-i="save">Save this flat</button></div>
+    <p class="lead" data-i="savedLead">Kept only in this browser. Nothing is sent anywhere.</p>
+    <div id="savedList" class="saved-list"></div>
+  </section>
+
+  <section class="card how" aria-labelledby="t-how">
+    <details>
+      <summary><h2 id="t-how" data-i="howH">How it works, and how far to trust it</h2></summary>
+      <ul id="howList"></ul>
+    </details>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p data-i="foot">Madrid Price Check is a free pilot by B&amp;B Global Services. Not an official appraisal (tasación) and not financial advice. Everything you type stays in your browser.</p>
+  <p class="links"><a href="privacy.html">Privacy</a> · <a href="support.html">Help and contact</a></p>
+</div></footer>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

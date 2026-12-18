@@ -1,0 +1,30 @@
+{
+  "source": "../web",
+  "entry": "index.html",
+  "files": [
+    "index.html",
+    "app.js",
+    "engine.js",
+    "styles.css",
+    "privacy.html",
+    "support.html"
+  ],
+  "fonts": [
+    {
+      "pkg": "@fontsource/inter",
+      "weights": [
+        "400",
+        "500",
+        "600"
+      ]
+    },
+    {
+      "pkg": "@fontsource/archivo",
+      "weights": [
+        "600",
+        "700",
+        "800"
+      ]
+    }
+  ]
+}
