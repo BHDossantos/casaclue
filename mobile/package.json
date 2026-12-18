@@ -1,0 +1,17 @@
+{
+  "name": "casaclue-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "npm run prepare:model && expo start",
+    "prepare:model": "node ./prepare-model.mjs"
+  },
+  "dependencies": {
+    "expo": "~54.0.20",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-safe-area-context": "~5.6.0",
+    "react-native-url-polyfill": "2.0.0"
+  }
+}

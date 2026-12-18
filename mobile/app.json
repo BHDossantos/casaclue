@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "CasaClue",
+    "slug": "casaclue",
+    "version": "0.1.0",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.bnbglobal.casaclue"
+    },
+    "android": {
+      "package": "com.bnbglobal.casaclue"
+    }
+  }
+}
