@@ -51,3 +51,28 @@ test('bad assumptions and missing subject identity fail closed', () => {
   assert.match(run(r,{assumptions:{...assumptions,discount:90}}).block,/valid/);
   assert.match(run(r,{assumptions:{...assumptions,renovation:1e7}}).block,/no positive/);
 });
+
+test('conflicting same-day sale evidence cannot change an offer with row order', () => {
+  const clean = [sale(1), sale(2)];
+  const sameProperty = [sale(3), sale(4, {propertyId:'unit-3', price:300000})];
+  for (const comps of [[...clean, ...sameProperty], [...sameProperty].reverse().concat(clean)]) {
+    const r = run(comps);
+    assert.equal(r.closed.count, 2);
+    assert.equal(r.offer, null);
+    assert.equal(r.rows.filter(row => /Conflicting price or area/.test(row.reason)).length, 2);
+  }
+});
+test('a same-day area conflict is excluded, but a newer uncontested sale supersedes it', () => {
+  const older = [sale(3), sale(4, {propertyId:'unit-3', area:110})];
+  const newest = sale(5, {propertyId:'unit-3', date:'2026-11-16'});
+  assert.equal(run([sale(1), sale(2), ...older]).offer, null);
+  const r = run([sale(1), sale(2), older[0], newest, older[1]]);
+  assert.ok(r.offer);
+  assert.equal(r.closed.count, 3);
+  assert.equal(r.rows.filter(row => /Duplicate evidence/.test(row.reason)).length, 2);
+});
+test('identical same-day evidence is included once', () => {
+  const r = run([sale(1), sale(2), sale(3), sale(4, {propertyId:'unit-3'})]);
+  assert.ok(r.offer);
+  assert.equal(r.closed.count, 3);
+});
