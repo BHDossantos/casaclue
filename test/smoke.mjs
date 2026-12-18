@@ -25,6 +25,19 @@ try {
   assert.match(await page.locator('#closed-detail').innerText(), /3 eligible/);
   assert.match(await page.locator('#asking-detail').innerText(), /1 eligible/);
   assert.match(await page.locator('#offer-result').innerText(), /€418,200/);
+  const copy = await page.locator('fieldset').first().evaluate(panel =>
+    Object.fromEntries([...panel.querySelectorAll('[name]')].map(field => [field.name, field.value])));
+  await page.locator('#add').click();
+  const conflict = page.locator('fieldset').last();
+  for (const [name, value] of Object.entries(copy)) {
+    const field = conflict.locator('[name=' + name + ']');
+    if (name === 'kind') await field.selectOption(value);
+    else await field.fill(name === 'price' ? String(Number(value) - 10000) : value);
+  }
+  assert.match(await conflict.locator('.evidence').innerText(), /Conflicting price or area/);
+  assert.equal(await page.locator('#offer-result').innerText(), '—');
+  await conflict.getByRole('button',{name:'Remove'}).click();
+  assert.match(await page.locator('#offer-result').innerText(), /€418,200/);
   await page.getByRole('button',{name:'Remove'}).first().click();
   assert.equal(await page.locator('#offer-result').innerText(), '—');
   assert.match(await page.locator('#offer-note').innerText(),/three distinct/);

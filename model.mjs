@@ -60,16 +60,26 @@ export function analyze({ subject = {}, comps = [], assumptions = {}, asOf = new
   });
   const subjectClusters = new Set(records.flatMap((rec, i) => rec.reason === 'Subject property' ? [representative(i)] : []));
   const winners = new Map();
+  const conflicts = new Set();
   records.forEach((rec, i) => {
     const group = representative(i);
     if (subjectClusters.has(group)) rec.reason = 'Subject property';
     if (rec.reason) return;
     const existing = winners.get(group);
     if (!existing || (rec.row.kind === 'closed' && existing.row.kind !== 'closed') ||
-        (rec.row.kind === existing.row.kind && rec.timestamp > existing.timestamp)) winners.set(group, rec);
+        (rec.row.kind === existing.row.kind && rec.timestamp > existing.timestamp)) {
+      winners.set(group, rec);
+      conflicts.delete(group);
+    } else if (rec.row.kind === existing.row.kind && rec.timestamp === existing.timestamp &&
+        (rec.row.price !== existing.row.price || rec.row.area !== existing.row.area)) {
+      conflicts.add(group);
+    }
   });
   records.forEach((rec, i) => {
-    if (!rec.reason && winners.get(representative(i)) !== rec) rec.reason = 'Duplicate evidence for the same property';
+    if (rec.reason) return;
+    const group = representative(i);
+    if (conflicts.has(group)) rec.reason = 'Conflicting price or area for the same property and date';
+    else if (winners.get(group) !== rec) rec.reason = 'Duplicate evidence for the same property';
   });
   const rows = records.map(rec => ({ ...rec.row, eligible: !rec.reason, reason: rec.reason }));
   const asking = summarize(rows.filter(r => r.eligible && r.kind === 'asking'), subject.area);
