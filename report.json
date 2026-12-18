@@ -1,0 +1,122 @@
+[
+ {
+  "set": "ios-6.9",
+  "shot": "01-question",
+  "external": []
+ },
+ {
+  "set": "ios-6.9",
+  "shot": "02-your-flat",
+  "external": []
+ },
+ {
+  "set": "ios-6.9",
+  "shot": "03-similar-flats",
+  "external": []
+ },
+ {
+  "set": "ios-6.9",
+  "shot": "04-your-read",
+  "external": []
+ },
+ {
+  "set": "ios-6.9",
+  "shot": "05-en-espanol",
+  "external": []
+ },
+ {
+  "set": "ios-6.9",
+  "shot": "06-how-it-works",
+  "external": []
+ },
+ {
+  "set": "ios-6.5",
+  "shot": "01-question",
+  "external": []
+ },
+ {
+  "set": "ios-6.5",
+  "shot": "02-your-flat",
+  "external": []
+ },
+ {
+  "set": "ios-6.5",
+  "shot": "03-similar-flats",
+  "external": []
+ },
+ {
+  "set": "ios-6.5",
+  "shot": "04-your-read",
+  "external": []
+ },
+ {
+  "set": "ios-6.5",
+  "shot": "05-en-espanol",
+  "external": []
+ },
+ {
+  "set": "ios-6.5",
+  "shot": "06-how-it-works",
+  "external": []
+ },
+ {
+  "set": "ipad-13",
+  "shot": "01-question",
+  "external": []
+ },
+ {
+  "set": "ipad-13",
+  "shot": "02-your-flat",
+  "external": []
+ },
+ {
+  "set": "ipad-13",
+  "shot": "03-similar-flats",
+  "external": []
+ },
+ {
+  "set": "ipad-13",
+  "shot": "04-your-read",
+  "external": []
+ },
+ {
+  "set": "ipad-13",
+  "shot": "05-en-espanol",
+  "external": []
+ },
+ {
+  "set": "ipad-13",
+  "shot": "06-how-it-works",
+  "external": []
+ },
+ {
+  "set": "play-phone",
+  "shot": "01-question",
+  "external": []
+ },
+ {
+  "set": "play-phone",
+  "shot": "02-your-flat",
+  "external": []
+ },
+ {
+  "set": "play-phone",
+  "shot": "03-similar-flats",
+  "external": []
+ },
+ {
+  "set": "play-phone",
+  "shot": "04-your-read",
+  "external": []
+ },
+ {
+  "set": "play-phone",
+  "shot": "05-en-espanol",
+  "external": []
+ },
+ {
+  "set": "play-phone",
+  "shot": "06-how-it-works",
+  "external": []
+ }
+]
