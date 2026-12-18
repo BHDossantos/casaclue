@@ -1,0 +1,1 @@
+Primera versión: comprobación de precio con tus testigos, horquilla de oferta, coste total con ITP, pisos guardados, español e inglés.
