@@ -1,1 +1,1 @@
-madrid,piso,precio,oferta,comprar,vivienda,idealista,itp,testigos,hipoteca,catastro,tasacion
+madrid,piso,precio,oferta,comprar,vivienda,valor,itp,testigos,hipoteca,catastro,tasacion
